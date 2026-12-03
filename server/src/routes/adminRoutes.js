@@ -293,7 +293,7 @@ router.delete('/services/:id', async (req, res) => {
 router.get('/settings', async (_req, res) => {
   try {
     const [rows] = await pool.query(
-      'SELECT spa_name, whatsapp_number, TIME_FORMAT(open_time, "%H:%i") AS open_time, TIME_FORMAT(close_time, "%H:%i") AS close_time FROM spa_settings WHERE id = 1'
+      "SELECT spa_name, whatsapp_number, TIME_FORMAT(open_time, '%H:%i') AS open_time, TIME_FORMAT(close_time, '%H:%i') AS close_time FROM spa_settings WHERE id = 1"
     );
     return res.json(
       rows[0] || {
